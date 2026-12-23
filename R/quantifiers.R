@@ -362,12 +362,14 @@ whenever <- function(is_observed, then_expect, ...) {
 
   logical_vec <- then_expect[is_observed]
 
-  if (length(list(...)) == 0) {
+  dots <- rlang::list2(...)
+
+  if (length(dots) == 0) {
     test_result <- all(logical_vec)
     return(test_result)
   }
 
-  some_of(logical_vec, ...)
+  rlang::exec(some_of, logical_vec, !!!dots)
 }
 
 

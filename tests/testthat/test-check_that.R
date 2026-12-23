@@ -160,3 +160,22 @@ test_that("Function works with nested data frames", {
     tidyr::unnest(data) |>
     check_that(all(x <= 3)))
 })
+
+test_that("check_that ignores trailing commas", {
+  expect_no_error(
+    check_that(
+      sample_data,
+      all(x > 0),
+      !any(is.na(x)),
+    )
+  )
+
+  expect_no_error(
+    check_that(
+      sample_data,
+      whenever(x > 1, y %in% c("B", "C"), ),
+      some_of(x > 1, at_least = 2, ),
+      for_case(2, y == "B", ),
+    )
+  )
+})
