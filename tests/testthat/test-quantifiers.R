@@ -525,3 +525,14 @@ test_that("for_case correctly resolves to FALSE when at least one logical vector
   result <- for_case(case, logical_vec1, logical_vec2)
   expect_false(result)
 })
+
+test_that("quantifier ellipsis helpers ignore trailing commas", {
+  logical_vec <- c(TRUE, FALSE, TRUE, TRUE)
+  is_observed <- c(TRUE, FALSE, TRUE, TRUE, FALSE)
+  then_expect <- c(TRUE, FALSE, TRUE, TRUE, FALSE)
+
+  expect_true(some_of(logical_vec, at_least = 2, ))
+  expect_true(whenever(is_observed, then_expect, ))
+  expect_true(whenever(is_observed, then_expect, at_least = 2, ))
+  expect_true(for_case(1, is_observed, then_expect, ))
+})

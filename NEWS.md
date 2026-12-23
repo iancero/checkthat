@@ -1,5 +1,7 @@
 # checkthat (development version)
 
+* `whenever()` now ignores trailing commas (#5).
+
 ## Minor changes
 * Fixed installation instructions in README
 * Added CRAN badge to README
